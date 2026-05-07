@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}FB Group Poster{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📣</span>
+      <span>FB Group Poster</span>
+    </div>
+    <nav>
+      <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Trang chủ</a>
+      <a href="{{ url_for('compose') }}" class="{% if request.endpoint == 'compose' %}active{% endif %}">Soạn bài</a>
+      <a href="{{ url_for('jobs') }}" class="{% if request.endpoint == 'jobs' %}active{% endif %}">Job</a>
+      <a href="{{ url_for('groups') }}" class="{% if request.endpoint == 'groups' %}active{% endif %}">Group</a>
+      <a href="{{ url_for('profiles') }}" class="{% if request.endpoint == 'profiles' %}active{% endif %}">Profile</a>
+      <a href="{{ url_for('logs') }}" class="{% if request.endpoint == 'logs' %}active{% endif %}">Log</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flashes">
+          {% for cat, msg in messages %}
+            <div class="flash flash-{{ cat }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <small>⚠️ Tool dùng Selenium tự động — chịu rủi ro vi phạm ToS Facebook. Chỉ dùng cho mục đích hợp pháp.</small>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

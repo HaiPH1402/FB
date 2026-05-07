@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<h1>Profile (account Facebook)</h1>
+
+<div class="info-box">
+  <strong>Hoạt động ra sao:</strong> Mỗi profile = 1 thư mục Chrome riêng để giữ phiên đăng nhập Facebook.
+  Bấm <em>Mở Chrome để login</em> để đăng nhập 1 lần — sau đó tool sẽ dùng cookie đã lưu để đăng bài.
+</div>
+
+<form method="post" class="form card-form">
+  <input type="hidden" name="action" value="add">
+  <div class="form-row form-row-inline">
+    <div style="flex:1">
+      <label>Tên profile *</label>
+      <input type="text" name="name" placeholder="acc1" required>
+    </div>
+    <div style="flex:2">
+      <label>Ghi chú</label>
+      <input type="text" name="note" placeholder="Account chính / phụ">
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary">Thêm profile</button>
+</form>
+
+<h2>Danh sách</h2>
+<table class="data-table">
+  <thead><tr><th>Tên</th><th>Ghi chú</th><th>Hành động</th></tr></thead>
+  <tbody>
+    {% for p in profiles %}
+    <tr>
+      <td><strong>{{ p.name }}</strong></td>
+      <td>{{ p.note or '—' }}</td>
+      <td>
+        <form method="post" style="display:inline">
+          <input type="hidden" name="action" value="login">
+          <input type="hidden" name="name" value="{{ p.name }}">
+          <button type="submit" class="btn">Mở Chrome để login</button>
+        </form>
+        {% if p.name != 'default' %}
+        <form method="post" style="display:inline" onsubmit="return confirm('Xóa profile này?')">
+          <input type="hidden" name="action" value="remove">
+          <input type="hidden" name="name" value="{{ p.name }}">
+          <button type="submit" class="btn-link danger">Xóa</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

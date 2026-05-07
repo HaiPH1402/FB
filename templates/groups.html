@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Group{% endblock %}
+{% block content %}
+<h1>Quản lý Group</h1>
+
+<form method="post" class="form card-form">
+  <input type="hidden" name="action" value="add">
+  <div class="form-row">
+    <label>Thêm group (mỗi dòng 1 group)</label>
+    <textarea name="urls" rows="6" placeholder="https://www.facebook.com/groups/abc | Tên group A&#10;https://www.facebook.com/groups/xyz&#10;..."></textarea>
+    <small>Định dạng: <code>URL | Tên (tùy chọn)</code> — phân cách bằng dấu |</small>
+  </div>
+  <button type="submit" class="btn btn-primary">Thêm</button>
+</form>
+
+<h2>Danh sách ({{ groups|length }})</h2>
+{% if groups %}
+<table class="data-table">
+  <thead><tr><th>Tên</th><th>URL</th><th>Ngày thêm</th><th></th></tr></thead>
+  <tbody>
+    {% for g in groups %}
+    <tr>
+      <td>{{ g.name }}</td>
+      <td><a href="{{ g.url }}" target="_blank">{{ g.url }}</a></td>
+      <td>{{ g.added_at[:10] }}</td>
+      <td>
+        <form method="post" style="display:inline" onsubmit="return confirm('Xóa group này?')">
+          <input type="hidden" name="action" value="remove">
+          <input type="hidden" name="url" value="{{ g.url }}">
+          <button type="submit" class="btn-link danger">Xóa</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">Chưa có group nào.</p>
+{% endif %}
+{% endblock %}

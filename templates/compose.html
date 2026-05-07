@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Soạn bài{% endblock %}
+{% block content %}
+<h1>Soạn bài đăng hàng loạt</h1>
+
+<form method="post" enctype="multipart/form-data" class="form">
+  <div class="form-row">
+    <label>Tên job (tùy chọn)</label>
+    <input type="text" name="title" placeholder="VD: Khuyến mãi tháng 5">
+  </div>
+
+  <div class="form-row">
+    <label>Nội dung bài đăng *</label>
+    <textarea name="content" rows="8" required placeholder="Nhập nội dung. Có thể dùng spin syntax: {chào|xin chào|hello}"></textarea>
+    <small>💡 Spin: <code>{A|B|C}</code> — mỗi lần đăng sẽ random 1 trong các lựa chọn.</small>
+  </div>
+
+  <div class="form-row">
+    <label>Ảnh đính kèm (có thể chọn nhiều)</label>
+    <input type="file" name="images" accept="image/*" multiple>
+  </div>
+
+  <div class="form-row">
+    <label>Profile (account FB) *</label>
+    <select name="profile" required>
+      {% for p in profiles %}
+      <option value="{{ p.name }}">
+        {{ p.name }}
+        {% if p.has_cookies %}✅ đã login{% else %}⚠️ CHƯA login{% endif %}
+        {% if p.note %}— {{ p.note }}{% endif %}
+      </option>
+      {% endfor %}
+    </select>
+    <small>⚠️ Phải chọn profile có dấu ✅ (đã login). Profile chưa login sẽ fail. <a href="{{ url_for('profiles') }}">Quản lý profile</a>.</small>
+  </div>
+
+  <div class="form-row">
+    <label>Chọn group đăng *</label>
+    {% if groups %}
+    <div class="group-picker">
+      <div class="group-actions">
+        <button type="button" onclick="toggleAllGroups(true)">Chọn tất cả</button>
+        <button type="button" onclick="toggleAllGroups(false)">Bỏ chọn</button>
+      </div>
+      <div class="group-list">
+        {% for g in groups %}
+        <label class="group-item">
+          <input type="checkbox" name="groups" value="{{ g.url }}">
+          <span class="group-name">{{ g.name }}</span>
+          <span class="group-url">{{ g.url }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+    {% else %}
+    <p class="empty">Chưa có group. <a href="{{ url_for('groups') }}">Thêm group</a> trước.</p>
+    {% endif %}
+  </div>
+
+  <div class="form-row form-row-inline">
+    <div>
+      <label>Nghỉ giữa các group (giây)</label>
+      <div class="inline-inputs">
+        <input type="number" name="delay_min" value="60" min="10"> đến
+        <input type="number" name="delay_max" value="180" min="10">
+      </div>
+    </div>
+    <div>
+      <label>Lên lịch (để trống = chạy ngay)</label>
+      <input type="datetime-local" name="run_at">
+    </div>
+  </div>
+
+  <div class="form-row form-row-inline">
+    <label class="checkbox">
+      <input type="checkbox" name="headless"> Chạy ẩn (headless)
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" name="spin" checked> Bật spin content (xoay nội dung tránh trùng lặp)
+    </label>
+  </div>
+
+  <button type="submit" class="btn btn-primary">🚀 Tạo job</button>
+</form>
+
+<script>
+  function toggleAllGroups(check) {
+    document.querySelectorAll('input[name="groups"]').forEach(cb => cb.checked = check);
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Log{% endblock %}
+{% block content %}
+<h1>Log hoạt động <button onclick="location.reload()" class="btn">⟳ Tải lại</button></h1>
+
+<div id="logs" class="logs-box">
+  {% for l in logs %}
+  <div class="log-line log-{{ l.level }}">
+    <span class="log-time">{{ l.time[:19].replace('T',' ') }}</span>
+    <span class="log-msg">{{ l.message }}</span>
+  </div>
+  {% else %}
+  <p class="empty">Chưa có log.</p>
+  {% endfor %}
+</div>
+
+<script>
+  // Tự refresh mỗi 5s nếu có job đang chạy
+  setTimeout(() => location.reload(), 8000);
+</script>
+{% endblock %}

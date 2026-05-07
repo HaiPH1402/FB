@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Trang chủ — FB Group Poster{% endblock %}
+{% block content %}
+<h1>Tổng quan</h1>
+
+<div class="cards">
+  <a href="{{ url_for('groups') }}" class="card">
+    <div class="card-num">{{ groups_count }}</div>
+    <div class="card-label">Group đã thêm</div>
+  </a>
+  <a href="{{ url_for('profiles') }}" class="card">
+    <div class="card-num">{{ profiles_count }}</div>
+    <div class="card-label">Profile (account)</div>
+  </a>
+  <a href="{{ url_for('compose') }}" class="card primary">
+    <div class="card-num">+</div>
+    <div class="card-label">Soạn bài mới</div>
+  </a>
+</div>
+
+<h2>Job gần đây</h2>
+{% if jobs %}
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Tên</th>
+      <th>Profile</th>
+      <th>Group</th>
+      <th>Trạng thái</th>
+      <th>Thời gian chạy</th>
+      <th>Tóm tắt</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for j in jobs %}
+    <tr>
+      <td>{{ j.title }}</td>
+      <td>{{ j.profile }}</td>
+      <td>{{ j.groups|length }}</td>
+      <td><span class="status status-{{ j.status }}">{{ j.status }}</span></td>
+      <td>{{ j.run_at or j.created_at }}</td>
+      <td>{{ j.summary or "—" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">Chưa có job nào. <a href="{{ url_for('compose') }}">Tạo job mới</a>.</p>
+{% endif %}
+{% endblock %}

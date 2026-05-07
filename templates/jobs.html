@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Job{% endblock %}
+{% block content %}
+<h1>Tất cả Job</h1>
+{% if jobs %}
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Tên</th>
+      <th>Profile</th>
+      <th>Group</th>
+      <th>Ảnh</th>
+      <th>Trạng thái</th>
+      <th>Lịch / Tạo lúc</th>
+      <th>Tóm tắt</th>
+      <th>Hành động</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for j in jobs %}
+    <tr>
+      <td title="{{ j.content[:300] }}">{{ j.title }}</td>
+      <td>{{ j.profile }}</td>
+      <td>{{ j.groups|length }}</td>
+      <td>{{ j.images|length }}</td>
+      <td><span class="status status-{{ j.status }}">{{ j.status }}</span></td>
+      <td>
+        {% if j.run_at %}🕒 {{ j.run_at[:16].replace('T',' ') }}{% else %}{{ j.created_at[:16].replace('T',' ') }}{% endif %}
+      </td>
+      <td>{{ j.summary or '—' }}</td>
+      <td class="actions">
+        {% if j.status in ['pending'] %}
+        <form method="post" action="{{ url_for('run_now', job_id=j.id) }}" style="display:inline">
+          <button class="btn-link">Chạy ngay</button>
+        </form>
+        <form method="post" action="{{ url_for('cancel_job', job_id=j.id) }}" style="display:inline" onsubmit="return confirm('Hủy job?')">
+          <button class="btn-link">Hủy</button>
+        </form>
+        {% endif %}
+        <form method="post" action="{{ url_for('delete_job', job_id=j.id) }}" style="display:inline" onsubmit="return confirm('Xóa job?')">
+          <button class="btn-link danger">Xóa</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">Chưa có job nào.</p>
+{% endif %}
+{% endblock %}
